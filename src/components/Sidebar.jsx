@@ -1,4 +1,4 @@
-import { Settings, X, CheckSquare, AlignLeft, LayoutDashboard, FileSpreadsheet, ChevronLeft, ChevronRight, Image as ImageIcon } from 'lucide-react';
+import { Settings, X, CheckSquare, AlignLeft, LayoutDashboard, FileSpreadsheet, ChevronLeft, ChevronRight, Image as ImageIcon, FileText } from 'lucide-react';
 import { useApp } from '../contexts/AppContext';
 
 const Sidebar = () => {
@@ -79,6 +79,14 @@ const Sidebar = () => {
           >
             <ImageIcon className="w-4 h-4" />
             <span className={`${sidebarCollapsed ? 'hidden' : 'inline'}`}>เครื่องมือแก้ไขรูป</span>
+          </button>
+          <button
+            onClick={() => { setActiveView('pdfToPng'); setSidebarOpen(false); }}
+            className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors
+              ${activeView === 'pdfToPng' ? 'bg-primary-50 text-primary-700' : 'text-gray-700 hover:bg-gray-100'}`}
+          >
+            <FileText className="w-4 h-4" />
+            <span className={`${sidebarCollapsed ? 'hidden' : 'inline'}`}>PDF to PNG</span>
           </button>
         </nav>
 

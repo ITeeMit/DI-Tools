@@ -1,4 +1,4 @@
-import { Menu, RefreshCw, FileSpreadsheet, ChartLine, Image as ImageIcon } from 'lucide-react';
+import { Menu, RefreshCw, FileSpreadsheet, ChartLine, Image as ImageIcon, FileText } from 'lucide-react';
 import { useApp } from '../contexts/AppContext';
 
 const Header = () => {
@@ -24,16 +24,18 @@ const Header = () => {
                 <FileSpreadsheet className="w-5 h-5 text-white" />
               ) : activeView === 'imageTools' ? (
                 <ImageIcon className="w-5 h-5 text-white" />
+              ) : activeView === 'pdfToPng' ? (
+                <FileText className="w-5 h-5 text-white" />
               ) : (
                 <ImageIcon className="w-5 h-5 text-white" />
               )}
             </div>
             <div>
               <h1 className="text-lg font-bold text-gray-900">
-                {activeView === 'dashboard' ? 'Dashboard' : activeView === 'excel' ? 'Excel to JSON' : activeView === 'imageTools' ? 'เครื่องมือแก้ไขรูป' : 'เครื่องมือแก้ไขรูป'}
+                {activeView === 'dashboard' ? 'Dashboard' : activeView === 'excel' ? 'Excel to JSON' : activeView === 'imageTools' ? 'เครื่องมือแก้ไขรูป' : activeView === 'pdfToPng' ? 'PDF to PNG' : 'เครื่องมือแก้ไขรูป'}
               </h1>
               <p className="text-xs text-gray-500 hidden sm:block">
-                {activeView === 'dashboard' ? 'Today overview' : activeView === 'excel' ? 'High-performance converter' : activeView === 'imageTools' ? 'อัปโหลด • ตัดภาพ • ปรับขนาด ' : 'อัปโหลด • ตัดภาพ • ปรับขนาด '}
+                {activeView === 'dashboard' ? 'Today overview' : activeView === 'excel' ? 'High-performance converter' : activeView === 'imageTools' ? 'อัปโหลด • ตัดภาพ • ปรับขนาด ' : activeView === 'pdfToPng' ? 'Convert PDF to PNG and PNG to PDF' : 'อัปโหลด • ตัดภาพ • ปรับขนาด '}
               </p>
             </div>
           </div>
