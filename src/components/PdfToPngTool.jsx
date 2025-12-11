@@ -440,10 +440,10 @@ function PdfToPngTool() {
         </div>
 
         {/* Mode Toggle */}
-        <div className="flex gap-3 mb-8 bg-gray-100 p-1.5 rounded-xl">
+        <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 mb-8 bg-gray-100 p-1.5 rounded-xl">
           <button
             onClick={() => handleModeChange('PDF_TO_PNG')}
-            className={`flex-1 py-3 px-4 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center gap-2 ${
+            className={`w-full sm:flex-1 py-3 px-4 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center gap-2 ${
               conversionMode === 'PDF_TO_PNG'
                 ? 'bg-blue-600 text-white shadow-lg'
                 : 'text-gray-700 hover:text-gray-900 hover:bg-gray-200'
@@ -455,7 +455,7 @@ function PdfToPngTool() {
           </button>
           <button
             onClick={() => handleModeChange('PNG_TO_PDF')}
-            className={`flex-1 py-3 px-4 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center gap-2 ${
+            className={`w-full sm:flex-1 py-3 px-4 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center gap-2 ${
               conversionMode === 'PNG_TO_PDF'
                 ? 'bg-blue-600 text-white shadow-lg'
                 : 'text-gray-700 hover:text-gray-900 hover:bg-gray-200'
@@ -467,7 +467,7 @@ function PdfToPngTool() {
           </button>
           <button
             onClick={() => handleModeChange('MERGE_PDF')}
-            className={`flex-1 py-3 px-4 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center gap-2 ${
+            className={`w-full sm:flex-1 py-3 px-4 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center gap-2 ${
               conversionMode === 'MERGE_PDF'
                 ? 'bg-blue-600 text-white shadow-lg'
                 : 'text-gray-700 hover:text-gray-900 hover:bg-gray-200'

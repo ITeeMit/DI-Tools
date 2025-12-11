@@ -19,7 +19,7 @@ export const AppProvider = ({ children }) => {
   const [jsonData, setJsonData] = useState(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState(null);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(true);
   // เพิ่มสถานะมุมมองของแอป เพื่อรองรับเมนู Sidebar
   const [activeView, setActiveView] = useState('dashboard');
