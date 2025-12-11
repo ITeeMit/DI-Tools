@@ -13,6 +13,12 @@ A high-performance Progressive Web Application (PWA) for converting Excel files 
 - **Customizable JSON Output**: Multiple formatting options to suit your needs
 - **Instant Download**: Download converted JSON files or copy to clipboard
 
+### File Conversion Tools (ใหม่)
+- **PDF → PNG**: แปลงไฟล์ PDF เป็นภาพ PNG ทีละหน้า พร้อมดาวน์โหลดทั้งหมดเป็น ZIP หรือดาวน์โหลดรายหน้า
+- **PNG/JPG → PDF**: แปลงภาพเป็นไฟล์ PDF แยกตามภาพ
+- **Merge PDFs**: รวมไฟล์ PDF หลายไฟล์เป็นไฟล์เดียว
+- **Merge images to single PDF**: รวมภาพหลายไฟล์เป็น PDF เดียวแบบหลายหน้า (รองรับ PNG/JPG/JPEG)
+
 ### Image Editing Tools (เครื่องมือแก้ไขรูป)
 - **อัปโหลดรูปภาพ**: รองรับคลิกเลือกไฟล์หรือลากวาง
 - **ตัดภาพ (Crop)**: กำหนดกรอบตัดด้วยตัวเลข/ลากบนแคนวาส แล้วกด Apply
@@ -45,7 +51,7 @@ A high-performance Progressive Web Application (PWA) for converting Excel files 
 ## Installation
 
 ### Prerequisites
-- Node.js 16+ and npm
+- Node.js 18+ และ npm
 
 ### Setup
 
@@ -97,6 +103,16 @@ npm run preview
 4. ปรับค่าตามต้องการ จากนั้นกด Apply (สำหรับ Crop/Transform)
 5. กด “ดาวน์โหลด” เพื่อบันทึกรูปผลลัพธ์
 
+### File Conversion Tool (PDF/PNG)
+1. ไปที่เมนู “File Conversion Tool”
+2. เลือกโหมดที่ต้องการ:
+   - `PDF_TO_PNG` แปลง PDF เป็น PNG
+   - `PNG_TO_PDF` แปลงภาพเป็น PDF และสามารถกด “Merge images to single PDF” เพื่อรวมเป็นไฟล์เดียว
+   - `MERGE_PDF` รวมหลาย PDF เป็นไฟล์เดียว
+3. อัปโหลดไฟล์ด้วยลากวางหรือคลิกเลือก
+4. กด “Convert” เพื่อเริ่มแปลง
+5. ดาวน์โหลดผลลัพธ์เป็นไฟล์เดี่ยว หรือกด “Download All as ZIP” เมื่อมีหลายไฟล์
+
 ### Configuration Options
 
 #### Data Processing
@@ -127,7 +143,8 @@ Tool-Excel-to-Json/
 │   │   ├── JsonOutput.jsx        # JSON output display
 │   │   ├── ErrorAlert.jsx        # Error notification
 │   │   ├── LoadingSpinner.jsx    # Loading indicator
-│   │   └── imageTools/           # Image editor components (ใหม่)
+│   │   ├── PdfToPngTool.jsx      # เครื่องมือแปลง/รวม PDF และรูปภาพ
+│   │   └── imageTools/           # Image editor components
 │   │       ├── ImageEditorTool.tsx
 │   │       ├── ImageUpload.tsx
 │   │       ├── ImageCanvas.tsx
@@ -207,7 +224,7 @@ The app is configured as a PWA with:
 - `npm run dev` - Start development server
 - `npm run build` - Build for production
 - `npm run preview` - Preview production build
-- `npm run lint` - Run ESLint (if configured)
+- `npm run lint` - Run ESLint
 
 ### Adding New Features
 
@@ -233,6 +250,12 @@ The app is configured as a PWA with:
 - Verify Excel file has valid data
 - Check sheet names don't contain special characters
 - Ensure cells contain supported data types
+
+### PDF/Images Conversion & Merge
+- ตรวจสอบว่ารูปเป็น `PNG/JPG/JPEG` (ไม่รองรับ WebP ในบางเคส)
+- หากรวมภาพเป็น PDF ไม่สำเร็จ ให้ลองลดขนาดภาพหรือจำนวนภาพต่อครั้ง
+- กด Refresh แล้วอัปโหลดใหม่ หากเคยแคชด้วย PWA
+- Dev server อาจสลับพอร์ตอัตโนมัติ ให้ดู URL ล่าสุดในคอนโซล (เช่น `http://localhost:5175/`)
 
 ### PWA Not Installing
 - Ensure HTTPS (required for PWA)
