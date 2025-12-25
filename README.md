@@ -18,6 +18,7 @@ A high-performance Progressive Web Application (PWA) for converting Excel files 
 - **PNG/JPG → PDF**: แปลงภาพเป็นไฟล์ PDF แยกตามภาพ
 - **Merge PDFs**: รวมไฟล์ PDF หลายไฟล์เป็นไฟล์เดียว
 - **Merge images to single PDF**: รวมภาพหลายไฟล์เป็น PDF เดียวแบบหลายหน้า (รองรับ PNG/JPG/JPEG)
+- **SVG → PNG**: แปลงไฟล์ SVG เป็น PNG พร้อมตัวเลือกปรับขนาด สีพื้นหลัง และเลือกตำแหน่งบันทึกไฟล์ (รองรับ Chrome/Edge)
 
 ### Image Editing Tools (เครื่องมือแก้ไขรูป)
 - **อัปโหลดรูปภาพ**: รองรับคลิกเลือกไฟล์หรือลากวาง
@@ -104,14 +105,27 @@ npm run preview
 5. กด “ดาวน์โหลด” เพื่อบันทึกรูปผลลัพธ์
 
 ### File Conversion Tool (PDF/PNG)
-1. ไปที่เมนู “File Conversion Tool”
+1. ไปที่เมนู "File Conversion Tool" หรือ "SVG to PNG"
 2. เลือกโหมดที่ต้องการ:
    - `PDF_TO_PNG` แปลง PDF เป็น PNG
-   - `PNG_TO_PDF` แปลงภาพเป็น PDF และสามารถกด “Merge images to single PDF” เพื่อรวมเป็นไฟล์เดียว
+   - `PNG_TO_PDF` แปลงภาพเป็น PDF และสามารถกด "Merge images to single PDF" เพื่อรวมเป็นไฟล์เดียว
    - `MERGE_PDF` รวมหลาย PDF เป็นไฟล์เดียว
 3. อัปโหลดไฟล์ด้วยลากวางหรือคลิกเลือก
-4. กด “Convert” เพื่อเริ่มแปลง
-5. ดาวน์โหลดผลลัพธ์เป็นไฟล์เดี่ยว หรือกด “Download All as ZIP” เมื่อมีหลายไฟล์
+4. กด "Convert" เพื่อเริ่มแปลง
+5. ดาวน์โหลดผลลัพธ์เป็นไฟล์เดี่ยว หรือกด "Download All as ZIP" เมื่อมีหลายไฟล์
+
+### SVG to PNG Converter
+1. ไปที่เมนู "SVG to PNG"
+2. ตั้งค่าการแปลง:
+   - **ใช้ขนาดเดิมจาก SVG**: เลือกเพื่อใช้ขนาดต้นฉบับ (ค่าเริ่มต้น)
+   - **กำหนดขนาดเอง**: ยกเลิกการเลือก "ใช้ขนาดเดิม" แล้วกำหนดความกว้าง/ความสูง
+   - **Scale**: เลือก 1x, 2x, หรือ 3x สำหรับหน้าจอ Retina/High DPI
+   - **สีพื้นหลัง**: เลือกโปร่งใส, ขาว, ดำ, หรือกำหนดสีเอง
+3. อัปโหลดไฟล์ SVG (รองรับหลายไฟล์พร้อมกัน)
+4. กด "แปลงเป็น PNG" เพื่อเริ่มแปลง
+5. เลือกวิธีดาวน์โหลด:
+   - **เลือกตำแหน่งบันทึก**: เลือกโฟลเดอร์ที่ต้องการบันทึก (Chrome/Edge เท่านั้น)
+   - **ดาวน์โหลดปกติ**: บันทึกไปที่โฟลเดอร์ Downloads
 
 ### Configuration Options
 
@@ -144,6 +158,7 @@ Tool-Excel-to-Json/
 │   │   ├── ErrorAlert.jsx        # Error notification
 │   │   ├── LoadingSpinner.jsx    # Loading indicator
 │   │   ├── PdfToPngTool.jsx      # เครื่องมือแปลง/รวม PDF และรูปภาพ
+│   │   ├── SvgToPngTool.jsx      # เครื่องมือแปลง SVG เป็น PNG
 │   │   └── imageTools/           # Image editor components
 │   │       ├── ImageEditorTool.tsx
 │   │       ├── ImageUpload.tsx
@@ -235,6 +250,17 @@ The app is configured as a PWA with:
 
 ## Changelog
 
+### Latest Updates
+- **เพิ่ม SVG to PNG Converter**:
+  - แปลงไฟล์ SVG เป็น PNG พร้อมตัวเลือกปรับแต่งครบครัน
+  - ใช้ขนาดเดิมจาก SVG (ค่าเริ่มต้น) หรือกำหนดขนาดเอง
+  - รองรับ Scale Factor (1x, 2x, 3x) สำหรับหน้าจอ Retina
+  - เลือกสีพื้นหลัง (โปร่งใส, ขาว, ดำ, หรือกำหนดเอง)
+  - รองรับการแปลงหลายไฟล์พร้อมกัน (Batch Conversion)
+  - **File System Access API**: เลือกตำแหน่งบันทึกไฟล์ได้ (Chrome/Edge)
+  - ดาวน์โหลดทีละไฟล์หรือทั้งหมดเป็น ZIP
+
+### Previous Updates
 - เพิ่มเมนู “เครื่องมือแก้ไขรูป” พร้อมแท็บ Crop / Resize / Flip & Rotate / Colors & Filters
 - ปรับไอคอนเว็บให้ใช้โลโก้จากเอกสารแนบ (`mitit256.ico`, `mitit.png`)
 - เอาแถบ “PWA Ready” ออกจาก Header เพื่อความเรียบง่าย
@@ -251,9 +277,11 @@ The app is configured as a PWA with:
 - Check sheet names don't contain special characters
 - Ensure cells contain supported data types
 
-### PDF/Images Conversion & Merge
+### PDF/Images/SVG Conversion & Merge
 - ตรวจสอบว่ารูปเป็น `PNG/JPG/JPEG` (ไม่รองรับ WebP ในบางเคส)
+- สำหรับ SVG: ตรวจสอบว่าไฟล์เป็น SVG ที่ถูกต้อง (MIME type: `image/svg+xml`)
 - หากรวมภาพเป็น PDF ไม่สำเร็จ ให้ลองลดขนาดภาพหรือจำนวนภาพต่อครั้ง
+- **File System Access API** รองรับเฉพาะ Chrome/Edge - เบราว์เซอร์อื่นจะใช้การดาวน์โหลดปกติ
 - กด Refresh แล้วอัปโหลดใหม่ หากเคยแคชด้วย PWA
 - Dev server อาจสลับพอร์ตอัตโนมัติ ให้ดู URL ล่าสุดในคอนโซล (เช่น `http://localhost:5175/`)
 

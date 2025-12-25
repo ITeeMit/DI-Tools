@@ -11,6 +11,7 @@ import LoadingSpinner from './components/LoadingSpinner';
 import Dashboard from './components/Dashboard';
 import ImageEditorTool from './components/imageTools/ImageEditorTool';
 import PdfToPngTool from './components/PdfToPngTool';
+import SvgToPngTool from './components/SvgToPngTool';
 import { useApp } from './contexts/AppContext';
 
 function App() {
@@ -38,6 +39,8 @@ function AppContent() {
             <ImageEditorTool />
           ) : activeView === 'pdfToPng' ? (
             <PdfToPngTool />
+          ) : activeView === 'svgToPng' ? (
+            <SvgToPngTool />
           ) : (
             <div className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
               {/* Error Alert */}

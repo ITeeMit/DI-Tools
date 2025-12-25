@@ -88,6 +88,14 @@ const Sidebar = () => {
             <FileText className="w-4 h-4" />
             <span className={`${sidebarCollapsed ? 'hidden' : 'inline'}`}>PDF to PNG</span>
           </button>
+          <button
+            onClick={() => { setActiveView('svgToPng'); setSidebarOpen(false); }}
+            className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors
+              ${activeView === 'svgToPng' ? 'bg-primary-50 text-primary-700' : 'text-gray-700 hover:bg-gray-100'}`}
+          >
+            <ImageIcon className="w-4 h-4" />
+            <span className={`${sidebarCollapsed ? 'hidden' : 'inline'}`}>SVG to PNG</span>
+          </button>
         </nav>
 
         {/* Sidebar Content: keep simple message; options moved to main page */}
